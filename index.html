@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Zombie Survival – a 3D wave survival shooter built with JavaScript and Three.js." />
+    <meta name="theme-color" content="#0b0d12" />
+    <title>Zombie Survival</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Three.js is loaded straight from a CDN via an import map – no build step needed. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="app" data-state="loading">
+      <div class="stage">
+        <!-- The Three.js canvas is inserted here. -->
+        <div class="vignette" aria-hidden="true"></div>
+        <div class="crosshair" data-crosshair aria-hidden="true"></div>
+
+        <!-- HUD -->
+        <div class="hud" data-hud hidden>
+          <div class="hud__health">
+            <span class="hud__label">Health</span>
+            <div
+              class="health"
+              data-health-bar
+              role="progressbar"
+              aria-label="Health"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+            >
+              <div class="health__fill" data-health-fill data-level="ok"></div>
+              <span class="health__text" data-health-text>100</span>
+            </div>
+          </div>
+          <dl class="hud__stats">
+            <div><dt>Wave</dt><dd data-wave>–</dd></div>
+            <div><dt>Zombies</dt><dd data-remaining>0</dd></div>
+            <div><dt>Score</dt><dd data-score>0</dd></div>
+            <div><dt>Best</dt><dd data-best>0</dd></div>
+          </dl>
+          <button class="hud__pause" type="button" data-action="pause" aria-label="Pause (P)">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+          </button>
+        </div>
+
+        <ul class="weapons" data-weapons aria-label="Weapons"></ul>
+
+        <div class="banner" data-banner hidden aria-live="polite">
+          <p class="banner__title" data-banner-title></p>
+          <p class="banner__sub" data-banner-sub></p>
+        </div>
+
+        <div class="damage" data-damage aria-hidden="true"></div>
+
+        <!-- Loading -->
+        <section class="screen screen--loading" data-screen="loading" aria-label="Loading">
+          <div class="loading">
+            <h1 class="title title--small">Zombie<span>Survival</span></h1>
+            <div class="loading__bar"><div class="loading__fill" data-loading-fill></div></div>
+            <p class="loading__text" data-loading-text aria-live="polite">Loading 3D models… 0%</p>
+          </div>
+        </section>
+
+        <!-- Menu -->
+        <section class="screen screen--menu" data-screen="menu" hidden aria-labelledby="title">
+          <div class="panel panel--menu">
+            <p class="eyebrow">Survive as long as you can</p>
+            <h1 id="title" class="title">Zombie<span>Survival</span></h1>
+            <p class="label">Choose your survivor</p>
+            <div class="characters" data-characters role="group" aria-label="Character"></div>
+            <ul class="controls">
+              <li><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Move</span></li>
+              <li><span class="keys"><kbd>Mouse</kbd> aim · <kbd>Click</kbd> fire</span><span>Shoot</span></li>
+              <li><span class="keys"><kbd>1</kbd>–<kbd>4</kbd> · <kbd>Q</kbd> · wheel</span><span>Switch gun</span></li>
+              <li><span class="keys"><kbd>P</kbd> / <kbd>Esc</kbd></span><span>Pause</span></li>
+            </ul>
+            <button class="btn" type="button" data-action="start">Start game</button>
+            <p class="hint">Best score: <strong data-menu-best>0</strong> · Press <kbd>Enter</kbd> to start</p>
+          </div>
+        </section>
+
+        <!-- Paused -->
+        <section class="screen" data-screen="paused" hidden aria-label="Paused">
+          <div class="panel panel--compact">
+            <h2 class="screen__title">Paused</h2>
+            <button class="btn" type="button" data-action="resume">Resume</button>
+            <button class="btn btn--ghost" type="button" data-action="start">Restart</button>
+            <p class="hint"><kbd>P</kbd> resume · <kbd>R</kbd> restart</p>
+          </div>
+        </section>
+
+        <!-- Game over -->
+        <section class="screen screen--gameover" data-screen="gameover" hidden aria-label="Game over">
+          <div class="panel panel--compact">
+            <h2 class="screen__title screen__title--danger">You were overrun</h2>
+            <p class="new-best" data-new-best hidden>New high score!</p>
+            <dl class="results">
+              <div><dt>Score</dt><dd data-final-score>0</dd></div>
+              <div><dt>Wave</dt><dd data-final-wave>0</dd></div>
+              <div><dt>Kills</dt><dd data-final-kills>0</dd></div>
+            </dl>
+            <button class="btn" type="button" data-action="start">Play again</button>
+            <p class="hint">Press <kbd>Enter</kbd> or <kbd>R</kbd> to restart</p>
+          </div>
+        </section>
+      </div>
+
+      <p class="touch-note">This game needs a keyboard and mouse – try it on a laptop or desktop.</p>
+      <p class="credit">3D models: <a href="https://quaternius.com/packs/zombieapocalypsekit.html">Zombie Apocalypse Kit by Quaternius</a> (CC0)</p>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
