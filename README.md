@@ -1,4 +1,20 @@
-# Zombie Survival
+<div align="center">
+
+# 🧟 Zombie Survival
+
+**A 3D zombie wave survival game that runs in your browser.**
+
+[![Play it](https://img.shields.io/badge/Play_it-in_your_browser-65a30d?style=for-the-badge)](https://yan-12ai.github.io/zombie-survival-3d/)
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
+![WebGL](https://img.shields.io/badge/WebGL-990000?style=flat-square&logo=webgl&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+
+<img src="docs/gameplay.png" alt="Top-down view of the player fighting zombies at a crossroads" width="850">
+
+</div>
 
 A 3D zombie wave survival game that runs in the browser. It's made with plain JavaScript (ES modules), Three.js / WebGL, HTML and CSS, with no build step.
 
